@@ -5,7 +5,7 @@ import {
   Tooltip,
   useModal,
 } from "@arkyn/components";
-import { AlertCircle, Clock, PenLine, Trash2 } from "lucide-react";
+import { AlertCircle, Clock, Database, PenLine, Trash2 } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 
 import { DomainStatus } from "../../utilities/domainStatus";
@@ -17,6 +17,7 @@ type CardMetrics = {
   fatal: number;
   errorRate: number;
   lastTrafficAt: string | null;
+  stored?: { httpTraffics: number; coreLogs: number };
 };
 
 type CardProps = {
@@ -90,6 +91,19 @@ function Card(props: CardProps) {
           {props.metrics ? (props.metrics.lastTrafficAt ?? "never") : "--"}
         </small>
       </div>
+
+      {props.metrics?.stored && (
+        <div className="lastTraffic">
+          <Database aria-hidden />
+          <small>
+            Stored:{" "}
+            {formatCount(
+              props.metrics.stored.httpTraffics + props.metrics.stored.coreLogs
+            )}{" "}
+            logs
+          </small>
+        </div>
+      )}
 
       <Divider />
 

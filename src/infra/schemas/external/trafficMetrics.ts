@@ -225,8 +225,33 @@ const externalTrafficSourcesSummarySchema = z.object({
       errorRate: z.number(),
       avgLatency: z.number(),
       lastTrafficAt: z.string().nullable(),
+      // Logs currently stored (running counters); absent on older stores.
+      stored: z
+        .object({
+          httpTraffics: z.number(),
+          warning: z.number(),
+          fatal: z.number(),
+          coreLogs: z.number(),
+        })
+        .optional(),
     })
     .array(),
+});
+
+const externalLogLevelsSchema = {
+  total: z.number(),
+  info: z.number(),
+  warning: z.number(),
+  fatal: z.number(),
+  lastAt: z.string().nullable(),
+};
+
+const externalTrafficSourceStatsSchema = z.object({
+  trafficSourceId: z.string(),
+  totalLogs: z.number(),
+  httpTraffics: z.object({ ...externalLogLevelsSchema, avgLatency: z.number() }),
+  coreLogs: z.object(externalLogLevelsSchema),
+  updatedAt: z.string().nullable(),
 });
 
 type ExternalTrafficOverview = z.infer<typeof externalTrafficOverviewSchema>;
@@ -245,6 +270,9 @@ type ExternalTrafficUserMetrics = z.infer<
 type ExternalTrafficSourcesSummary = z.infer<
   typeof externalTrafficSourcesSummarySchema
 >;
+type ExternalTrafficSourceStats = z.infer<
+  typeof externalTrafficSourceStatsSchema
+>;
 
 export {
   externalDomainMetricsSchema,
@@ -255,9 +283,11 @@ export {
   externalTrafficHeatmapSchema,
   externalTrafficOverviewSchema,
   externalTrafficSourcesSummarySchema,
+  externalTrafficSourceStatsSchema,
   externalTrafficTimelineSchema,
   externalTrafficUserMetricsSchema,
   type ExternalDomainMetrics,
+  type ExternalTrafficSourceStats,
   type ExternalLatencyDistribution,
   type ExternalMethodMetrics,
   type ExternalPathnameMetrics,

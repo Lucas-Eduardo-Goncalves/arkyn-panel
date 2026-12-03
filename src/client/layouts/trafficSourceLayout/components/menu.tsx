@@ -5,7 +5,7 @@ import { MenuLink } from "./menuLink";
 function Menu() {
   return (
     <MenuContainer>
-      <MenuLink to="" icon={LayoutDashboard}>
+      <MenuLink to="" activePrefix="/metrics/" icon={LayoutDashboard}>
         Dashboard
       </MenuLink>
       <MenuLink to="/domains" icon={Globe}>

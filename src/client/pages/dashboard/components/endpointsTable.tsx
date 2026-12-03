@@ -44,7 +44,7 @@ function EndpointsTable({ pathnames, order }: EndpointsTableProps) {
       <header>
         <div>
           <h2>Endpoints</h2>
-          <p>Top {pathnames.pathnames.length || 10} pathnames in the period</p>
+          <p>Top {pathnames.pathnames.length || 20} pathnames in the period</p>
         </div>
         <QuerySwitcher
           name="endpoints"

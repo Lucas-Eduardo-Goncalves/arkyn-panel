@@ -1,16 +1,20 @@
 import { SearchParamsMapper } from "~/app/shared/searchParamsMapper";
-import type { GetTrafficSourceDashboardUseCase } from "~/app/useCases/trafficMetrics/getTrafficSourceDashboardUseCase";
+import type { DashboardInput } from "~/app/useCases/trafficMetrics/dashboardInput";
 import { SchemaValidatorAdapter } from "~/infra/adapters/schemaValidatorAdapter";
 import { getTrafficSourceDashboardSchema } from "~/infra/schemas/internal/trafficMetrics";
 import { AuthMiddleware } from "~/main/middlewares/authMiddleware";
 import type { RouteDTO } from "~/main/types/route";
 
-class GetTrafficSourceDashboardController {
-  constructor(
-    private getTrafficSourceDashboardUseCase: GetTrafficSourceDashboardUseCase
-  ) {}
+type DashboardUseCase<Output> = {
+  execute: (input: DashboardInput, token: string) => Promise<Output>;
+};
 
-  async handle(route: RouteDTO) {
+// Shared by every dashboard tab: each tab has its own use case that only
+// fetches the metrics it renders.
+class GetTrafficSourceDashboardController<Output> {
+  constructor(private dashboardUseCase: DashboardUseCase<Output>) {}
+
+  async handle(route: RouteDTO): Promise<Output> {
     const user = await AuthMiddleware.authenticate(route);
 
     const searchParams = SearchParamsMapper.toObject({
@@ -24,10 +28,7 @@ class GetTrafficSourceDashboardController {
 
     const validatedParams = schemaValidator.validate(searchParams);
 
-    return await this.getTrafficSourceDashboardUseCase.execute(
-      validatedParams,
-      user.token
-    );
+    return await this.dashboardUseCase.execute(validatedParams, user.token);
   }
 }
 

@@ -18,6 +18,7 @@ import {
   externalTrafficHeatmapSchema,
   externalTrafficOverviewSchema,
   externalTrafficSourcesSummarySchema,
+  externalTrafficSourceStatsSchema,
   externalTrafficTimelineSchema,
   externalTrafficUserMetricsSchema,
 } from "../schemas/external/trafficMetrics";
@@ -127,6 +128,15 @@ class TrafficMetricsGateway implements TrafficMetricsGatewayDTO {
       `/${trafficSourceId}/traffic-users`,
       rest,
       externalTrafficUserMetricsSchema,
+      token
+    );
+  }
+
+  getStats(trafficSourceId: string, token: string) {
+    return this.fetchMetrics(
+      `/${trafficSourceId}/stats`,
+      {},
+      externalTrafficSourceStatsSchema,
       token
     );
   }

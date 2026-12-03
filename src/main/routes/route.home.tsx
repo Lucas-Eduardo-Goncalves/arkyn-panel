@@ -1,14 +1,14 @@
 import type { Route } from "+/route.home";
-import { DashboardPage } from "~/client/pages/dashboard";
+import { DashboardOverviewPage } from "~/client/pages/dashboard/overviewPage";
 import { RouteAdapter } from "~/infra/adapters/routeAdapter";
-import { getTrafficSourceDashboard } from "../factories/trafficMetrics/getTrafficSourceDashboardFactory";
+import { getDashboardOverview } from "../factories/trafficMetrics/getTrafficSourceDashboardFactory";
 
 export async function loader(args: Route.LoaderArgs) {
   const adaptedRoute = await RouteAdapter.adaptRoute(args);
-  const dashboard = await getTrafficSourceDashboard.handle(adaptedRoute);
+  const dashboard = await getDashboardOverview.handle(adaptedRoute);
   return { dashboard };
 }
 
 export default function HomeRoute() {
-  return <DashboardPage />;
+  return <DashboardOverviewPage />;
 }

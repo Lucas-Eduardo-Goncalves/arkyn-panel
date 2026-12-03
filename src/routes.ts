@@ -16,7 +16,13 @@ export default [
     route("traffic-sources", "./main/routes/route.trafficSources.tsx"),
 
     route("traffic-sources/:trafficSourceId", "./main/routes/layout.trafficSourceLayout.tsx", [
-      index("./main/routes/route.home.tsx"),
+      layout("./main/routes/layout.dashboardLayout.tsx", [
+        index("./main/routes/route.home.tsx"),
+        route("metrics/performance", "./main/routes/route.metricsPerformance.tsx"),
+        route("metrics/responses", "./main/routes/route.metricsResponses.tsx"),
+        route("metrics/endpoints", "./main/routes/route.metricsEndpoints.tsx"),
+        route("metrics/audience", "./main/routes/route.metricsAudience.tsx"),
+      ]),
       route("domains", "./main/routes/route.domains.tsx"),
       route("domains/:domainId/pathnames", "./main/routes/route.pathnames.tsx"),
       route("http-traffics", "./main/routes/route.httpTraffics.tsx"),

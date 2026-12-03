@@ -5,10 +5,11 @@ const Container = styled.main`
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 32px;
+  padding: 24px 32px 32px;
 
   .kpis {
     display: grid;
+    min-width: 0;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: 16px;
   }
@@ -21,6 +22,13 @@ const Container = styled.main`
 
   .row.three {
     --columns: 3;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
   }
 
   ${screenBreakpoints.lg} {

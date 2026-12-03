@@ -7,6 +7,7 @@ import type {
   ExternalTrafficHeatmap,
   ExternalTrafficOverview,
   ExternalTrafficSourcesSummary,
+  ExternalTrafficSourceStats,
   ExternalTrafficTimeline,
   ExternalTrafficUserMetrics,
 } from "~/infra/schemas/external/trafficMetrics";
@@ -56,6 +57,10 @@ type TrafficMetricsGatewayDTO = {
     query: MetricsQuery & { limit: number },
     token: string
   ) => Promise<ExternalTrafficUserMetrics>;
+  getStats: (
+    trafficSourceId: string,
+    token: string
+  ) => Promise<ExternalTrafficSourceStats>;
   listTrafficSourcesSummary: (
     period: MetricsPeriodKey,
     token: string
