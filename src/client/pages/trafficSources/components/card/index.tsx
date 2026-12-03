@@ -5,12 +5,19 @@ import {
   Tooltip,
   useModal,
 } from "@arkyn/components";
-import { AlertCircle, PenLine, Trash2 } from "lucide-react";
+import { AlertCircle, Clock, PenLine, Trash2 } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 
 import { DomainStatus } from "../../utilities/domainStatus";
 import { Container } from "./styles";
 import { useLayout } from "~/client/hooks/useLayout";
+
+type CardMetrics = {
+  totalRequests: number;
+  fatal: number;
+  errorRate: number;
+  lastTrafficAt: string | null;
+};
 
 type CardProps = {
   id: string;
@@ -19,7 +26,17 @@ type CardProps = {
   userOwnerId: string;
   trafficDomain: string;
   createdAt: string;
+  metrics: CardMetrics | null;
 };
+
+function formatCount(value: number | undefined) {
+  if (value === undefined) return "--";
+  if (value < 10_000) return value.toLocaleString("en-US");
+  return new Intl.NumberFormat("en-US", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(value);
+}
 
 function Card(props: CardProps) {
   const { openModal } = useModal();
@@ -41,18 +58,37 @@ function Card(props: CardProps) {
         </a>
       </div>
 
-      <div className="stats">
+      <div
+        className="stats"
+        title={
+          props.metrics
+            ? `Last 24 hours · ${props.metrics.errorRate}% of requests returned 4xx/5xx`
+            : "Metrics unavailable"
+        }
+      >
         <div>
-          <strong className="success">--</strong>
+          <strong className="success">
+            {formatCount(props.metrics?.totalRequests)}
+          </strong>
           <p>Http traffics</p>
         </div>
 
         <Divider orientation="vertical" />
 
         <div>
-          <strong className="danger">--</strong>
+          <strong className="danger">{formatCount(props.metrics?.fatal)}</strong>
           <p>Fatal errors</p>
         </div>
+
+        <small className="period">24h</small>
+      </div>
+
+      <div className="lastTraffic">
+        <Clock aria-hidden />
+        <small>
+          Last traffic:{" "}
+          {props.metrics ? (props.metrics.lastTrafficAt ?? "never") : "--"}
+        </small>
       </div>
 
       <Divider />

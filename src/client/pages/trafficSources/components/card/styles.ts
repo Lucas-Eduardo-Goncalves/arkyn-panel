@@ -85,6 +85,31 @@ const Container = styled.div`
     }
   }
 
+  .stats .period {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .lastTraffic {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: -8px;
+    margin-bottom: 16px;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+    }
+
+    small {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  }
+
   > .arkynDivider {
     margin-top: auto;
     margin-bottom: 16px;

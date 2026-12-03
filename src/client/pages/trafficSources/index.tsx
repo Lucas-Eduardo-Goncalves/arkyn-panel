@@ -15,7 +15,8 @@ function TrafficSourcesPage() {
   const actionData = useActionData();
   useAutomation(actionData);
 
-  const { trafficSources } = useLoaderData<TrafficSourceLoader>();
+  const { trafficSources, metricsSummary } =
+    useLoaderData<TrafficSourceLoader>();
 
   type TrafficSource = (typeof trafficSources.data)[number];
   type TrafficSourceWithFullName = TrafficSource & { fullName: string };
@@ -62,6 +63,10 @@ function TrafficSourcesPage() {
                     fullName={trafficSource.fullName}
                     userOwnerId={trafficSource.userId}
                     trafficDomain={trafficSource.trafficDomain}
+                    metrics={
+                      metricsSummary?.byTrafficSourceId[trafficSource.id] ??
+                      null
+                    }
                   />
                 ))}
             </GridContainer>
