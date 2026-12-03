@@ -1,4 +1,4 @@
-import { Activity, Globe, LayoutDashboard, Webhook } from "lucide-react";
+import { Activity, Globe, LayoutDashboard, Users, Webhook } from "lucide-react";
 import { MenuContainer } from "./menuContainer";
 import { MenuLink } from "./menuLink";
 
@@ -16,6 +16,9 @@ function Menu() {
       </MenuLink>
       <MenuLink to="/webhooks" icon={Webhook}>
         Webhooks
+      </MenuLink>
+      <MenuLink to="/collaborators" icon={Users}>
+        Collaborators
       </MenuLink>
     </MenuContainer>
   );

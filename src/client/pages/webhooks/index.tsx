@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { useActionData } from "react-router";
 
 import { LineTitle } from "~/client/components/lineTitle";
+import { useTrafficSourceAccess } from "~/client/hooks/useTrafficSourceAccess";
 import { CreateWebhook } from "./components/createWebhook";
 import { DeleteWebhook } from "./components/deleteWebhook";
 import { EditWebhook } from "./components/editWebhook";
@@ -14,22 +15,29 @@ function WebhooksPage() {
   useAutomation(actionData);
 
   const { openModal } = useModal("create-webhook");
+  const { isOwner } = useTrafficSourceAccess();
 
   return (
     <>
       <Container>
         <LineTitle title="Webhooks">
-          <Button size="sm" leftIcon={Plus} onClick={openModal}>
-            Add webhook
-          </Button>
+          {isOwner && (
+            <Button size="sm" leftIcon={Plus} onClick={openModal}>
+              Add webhook
+            </Button>
+          )}
         </LineTitle>
 
         <Table />
       </Container>
 
-      <CreateWebhook />
-      <DeleteWebhook />
-      <EditWebhook />
+      {isOwner && (
+        <>
+          <CreateWebhook />
+          <DeleteWebhook />
+          <EditWebhook />
+        </>
+      )}
     </>
   );
 }

@@ -27,6 +27,7 @@ export default [
       route("domains/:domainId/pathnames", "./main/routes/route.pathnames.tsx"),
       route("http-traffics", "./main/routes/route.httpTraffics.tsx"),
       route("webhooks", "./main/routes/route.webhooks.tsx"),
+      route("collaborators", "./main/routes/route.collaborators.tsx"),
     ]),
   ]),
 ] satisfies RouteConfig;

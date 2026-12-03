@@ -137,7 +137,7 @@ function Card(props: CardProps) {
         {user.id !== props.userOwnerId && (
           <Tooltip
             orientation="right"
-            text="This traffic source belongs to another user, you can't edit or delete it."
+            text="Shared with you (read-only). You can see its logs and metrics, but only the owner can edit or delete it."
           >
             <IconButton
               aria-label="Information about permissions"

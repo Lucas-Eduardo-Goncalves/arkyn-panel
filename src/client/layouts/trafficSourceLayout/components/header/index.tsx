@@ -1,13 +1,15 @@
-import { Button } from "@arkyn/components";
-import { ArrowLeft, Clock, Server } from "lucide-react";
+import { Badge, Button, Tooltip } from "@arkyn/components";
+import { ArrowLeft, Clock, Eye, Server } from "lucide-react";
 import { useLoaderData, useNavigate } from "react-router";
 
+import { useTrafficSourceAccess } from "~/client/hooks/useTrafficSourceAccess";
 import type { TrafficSourceLayoutLoader } from "~/client/types/trafficSourceLayoutLoader";
 import { Container } from "./styles";
 
 function Header() {
   const loaderData = useLoaderData<TrafficSourceLayoutLoader>();
   const navigate = useNavigate();
+  const { isReadOnly } = useTrafficSourceAccess();
 
   function handleBack() {
     navigate("/traffic-sources");
@@ -16,11 +18,24 @@ function Header() {
   return (
     <Container>
       <div className="informationArea">
-        <h1>
-          {loaderData.trafficSource.name
-            .replaceAll("**", " |")
-            .replace(" |", "")}
-        </h1>
+        <div className="titleRow">
+          <h1>
+            {loaderData.trafficSource.name
+              .replaceAll("**", " |")
+              .replace(" |", "")}
+          </h1>
+
+          {isReadOnly && (
+            <Tooltip
+              orientation="bottom"
+              text="This traffic source was shared with you. You can see its logs and metrics, but only the owner can change it."
+            >
+              <Badge scheme="info" leftIcon={Eye}>
+                Read-only
+              </Badge>
+            </Tooltip>
+          )}
+        </div>
 
         <div className="informationGroup">
           <div className="informationRow">

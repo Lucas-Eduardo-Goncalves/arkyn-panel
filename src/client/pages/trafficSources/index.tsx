@@ -8,6 +8,7 @@ import { CreateTrafficSource } from "./components/createTrafficSource";
 import { DeleteTrafficSource } from "./components/deleteTrafficSource";
 import { EditTrafficSource } from "./components/editTrafficSource";
 import { Header } from "./components/header";
+import { PendingInvites } from "./components/pendingInvites";
 
 import { Container, GridContainer } from "./styles";
 
@@ -44,6 +45,8 @@ function TrafficSourcesPage() {
     <>
       <Container>
         <Header />
+
+        <PendingInvites />
 
         {entriesSources
           .sort((a, b) => a[0].localeCompare(b[0]))

@@ -9,12 +9,14 @@ import {
 import { PencilLine, Trash2 } from "lucide-react";
 import { useLoaderData } from "react-router";
 
+import { useTrafficSourceAccess } from "~/client/hooks/useTrafficSourceAccess";
 import type { WebhookLoader } from "~/client/types/webhookLoader";
 import { Container } from "./styles";
 
 function Table() {
   const { webhooks } = useLoaderData<WebhookLoader>();
   const modal = useModal();
+  const { isOwner } = useTrafficSourceAccess();
 
   const typeBadge = {
     discord: <Badge scheme="primary">Discord</Badge>,
@@ -34,7 +36,7 @@ function Table() {
           <th>Level</th>
           <th>Type</th>
           <th>Created at</th>
-          <th>Actions</th>
+          {isOwner && <th>Actions</th>}
         </TableHeader>
 
         <TableBody emptyMessage="Empty table">
@@ -46,6 +48,7 @@ function Table() {
               <td>{levelBadge[webhook.level]}</td>
               <td>{typeBadge[webhook.type]}</td>
               <td>{webhook.createdAt}</td>
+              {isOwner && (
               <td>
                 <IconButton
                   aria-label="Edit webhook"
@@ -62,6 +65,7 @@ function Table() {
                   onClick={() => modal.openModal("delete-webhook", webhook)}
                 />
               </td>
+              )}
             </tr>
           ))}
         </TableBody>

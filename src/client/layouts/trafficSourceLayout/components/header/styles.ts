@@ -12,6 +12,12 @@ const Container = styled.header`
     flex-direction: column;
     gap: 8px;
 
+    .titleRow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     h1 {
       font-weight: 600;
       font-size: 24px;
