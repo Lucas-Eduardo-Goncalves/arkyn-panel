@@ -1,9 +1,21 @@
 import { styled } from "@linaria/react";
 import { screenBreakpoints } from "~/client/themes/screenBreakpoints";
 
+// The wrapper stretches to the page height and draws the background and
+// border; the menu inside sticks to the top while the content scrolls.
 const Container = styled.div`
+  flex-shrink: 0;
+  background: var(--background-foreground);
+  border-right: 1px solid var(--border);
+
   > section {
     display: flex;
+    position: sticky;
+    top: 0;
+    height: auto;
+    max-height: 100vh;
+    overflow-y: auto;
+    border-right: none;
   }
 
   > .arkynDrawerContainer {
@@ -11,6 +23,9 @@ const Container = styled.div`
   }
 
   ${screenBreakpoints.md} {
+    background: none;
+    border-right: none;
+
     > .arkynDrawerContainer {
       display: unset;
 

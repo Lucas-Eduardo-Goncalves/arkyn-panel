@@ -15,6 +15,7 @@ import {
   compactNumber,
   errorRateScheme,
   formatLatency,
+  formatOrigin,
   formatPercentage,
 } from "../utilities/format";
 import { QuerySwitcher } from "./periodSelector";
@@ -72,7 +73,7 @@ function EndpointsTable({ pathnames, order }: EndpointsTableProps) {
               <td>
                 <p className="code">{pathname.pathname}</p>
                 <small className="muted">
-                  {pathname.protocol}://{pathname.domain}
+                  {formatOrigin(pathname.protocol, pathname.domain)}
                 </small>
               </td>
               <td>{compactNumber(pathname.totalRequests)}</td>

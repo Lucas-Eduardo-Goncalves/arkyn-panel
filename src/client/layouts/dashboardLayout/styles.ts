@@ -1,24 +1,40 @@
 import { styled } from "@linaria/react";
 import { screenBreakpoints } from "~/client/themes/screenBreakpoints";
 
+// Tabs take all the free width on the left; the period picker only what it
+// needs on the right. On small screens the picker moves above the tabs.
 const Container = styled.div`
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  align-items: center;
+  gap: 24px;
   padding: 32px 32px 0;
+
+  ${screenBreakpoints.md} {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px 16px 0;
+  }
+`;
+
+const Period = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
 
   .range {
     font-size: 13px;
     color: var(--text-muted);
-  }
-
-  ${screenBreakpoints.md} {
-    padding: 16px 16px 0;
+    white-space: nowrap;
   }
 `;
 
 const Tabs = styled.nav`
   display: flex;
+  flex: 1;
+  min-width: 0;
   gap: 4px;
   overflow-x: auto;
   border-bottom: 1px solid var(--border);
@@ -58,4 +74,4 @@ const Tabs = styled.nav`
   }
 `;
 
-export { Container, Tabs };
+export { Container, Period, Tabs };

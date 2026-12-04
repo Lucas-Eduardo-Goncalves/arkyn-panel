@@ -1,11 +1,10 @@
 import { Activity, Gauge, LayoutGrid, Route, Users } from "lucide-react";
 import { Link, Outlet, useLocation, useParams, useSearchParams } from "react-router";
 
-import { LineTitle } from "~/client/components/lineTitle";
 import { PeriodSelector } from "~/client/pages/dashboard/components/periodSelector";
 import { periodLabels } from "~/client/pages/dashboard/utilities/format";
 import type { MetricsPeriodKey } from "~/domain/gateways/trafficMetrics";
-import { Container, Tabs } from "./styles";
+import { Container, Period, Tabs } from "./styles";
 
 const TABS = [
   { path: "", label: "Overview", icon: LayoutGrid },
@@ -34,11 +33,6 @@ function DashboardLayout() {
   return (
     <>
       <Container>
-        <LineTitle title="Dashboard">
-          <span className="range">{periodLabels[period]}</span>
-          <PeriodSelector value={period} />
-        </LineTitle>
-
         <Tabs aria-label="Dashboard sections">
           {TABS.map(({ path, label, icon: Icon }) => {
             const to = baseUrl + path;
@@ -58,6 +52,11 @@ function DashboardLayout() {
             );
           })}
         </Tabs>
+
+        <Period>
+          <span className="range">{periodLabels[period]}</span>
+          <PeriodSelector value={period} />
+        </Period>
       </Container>
 
       <Outlet />

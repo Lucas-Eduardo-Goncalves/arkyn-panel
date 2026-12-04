@@ -19,6 +19,13 @@ function apdexRating(score: number | null) {
   return { label: "Unacceptable", scheme: "danger" as const };
 }
 
+// Domains sent by @arkyn/server already carry the scheme
+// ("https://api.example.com"); older ones are only the host.
+function formatOrigin(protocol: string, domain: string) {
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(domain)) return domain;
+  return `${protocol}://${domain}`;
+}
+
 const periodLabels = {
   "1h": "Last hour",
   "24h": "Last 24 hours",
@@ -31,6 +38,7 @@ export {
   compactNumber,
   errorRateScheme,
   formatLatency,
+  formatOrigin,
   formatPercentage,
   periodLabels,
 };
