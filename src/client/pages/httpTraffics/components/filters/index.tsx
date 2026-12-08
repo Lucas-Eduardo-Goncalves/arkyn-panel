@@ -1,29 +1,98 @@
-import {
-  Button,
-  DrawerContainer,
-  DrawerHeader,
-  Input,
-  Select,
-  useDrawer,
-  useScopedParams,
-} from "@arkyn/components";
-import { useLocation, useNavigate } from "react-router";
+import { Button } from "@arkyn/components/button";
+import { DatePicker } from "@arkyn/components/datePicker";
+import { DrawerContainer } from "@arkyn/components/drawerContainer";
+import { DrawerHeader } from "@arkyn/components/drawerHeader";
+import { Input } from "@arkyn/components/input";
+import { Select } from "@arkyn/components/select";
+import { useDrawer } from "@arkyn/components/useDrawer";
+import { useScopedParams } from "@arkyn/components/useScopedParams";
+import { type FormEvent, useRef, useState } from "react";
+import { useLoaderData, useLocation, useNavigate } from "react-router";
 
+import type { HttpTrafficLoader } from "~/client/types/httpTrafficLoader";
+import { httpStatusOptions } from "../../utilities/httpStatusOptions";
 import { DrawerContent } from "./styles";
 
+// Dates travel as calendar days (YYYY-MM-DD); the server turns them into the
+// first and last millisecond of each day in the user's timezone.
+function parseDay(value: string) {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function formatDay(date: Date) {
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
 function Filters() {
+  const location = useLocation();
+
+  // Remount the form on every search so its fields mirror the applied filters.
+  return <FiltersDrawer key={location.search} />;
+}
+
+function FiltersDrawer() {
   const { drawerIsOpen, closeDrawer } = useDrawer(
     "http-traffic-filters-drawer"
   );
 
+  const { httpTraffics, filterOptions } = useLoaderData<HttpTrafficLoader>();
+  const { period } = httpTraffics;
+
   const navigate = useNavigate();
   const location = useLocation();
   const scopedParams = useScopedParams(location.search);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const [range, setRange] = useState<[Date, Date]>([
+    parseDay(period.startDate),
+    parseDay(period.endDate),
+  ]);
+
+  function applyFilters(overrides: Record<string, string | null> = {}) {
+    if (!formRef.current) return;
+
+    const formData = new FormData(formRef.current);
+    const searchParams = new URLSearchParams();
+
+    formData.forEach((value, key) => {
+      if (typeof value !== "string" || value.trim() === "") return;
+      if (key === "period") return; // DatePicker's own field, sent as start/end
+      searchParams.set(key, value.trim());
+    });
+
+    searchParams.set("startDate", formatDay(range[0]));
+    searchParams.set("endDate", formatDay(range[1]));
+
+    for (const [key, value] of Object.entries(overrides)) {
+      if (value) searchParams.set(key, value);
+      else searchParams.delete(key);
+    }
+
+    navigate(`${location.pathname}?${searchParams.toString()}`);
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    applyFilters();
+    closeDrawer();
+  }
+
+  // Pathnames belong to a domain: apply right away so the pathname select is
+  // loaded with the paths of the chosen domain.
+  function handleDomainChange(domainId: string) {
+    applyFilters({ domainId, pathnameId: null });
+  }
 
   function handleClearFilters() {
     navigate(location.pathname);
     closeDrawer();
   }
+
+  const selectedDomainId = scopedParams.getParam("domainId") || "";
+  const hasMorePathnames =
+    filterOptions.totalPathnames > filterOptions.pathnames.length;
 
   return (
     <DrawerContainer
@@ -32,7 +101,16 @@ function Filters() {
       orientation="right"
     >
       <DrawerHeader>Filter http traffics:</DrawerHeader>
-      <DrawerContent method="get">
+      <DrawerContent method="get" ref={formRef} onSubmit={handleSubmit}>
+        <DatePicker
+          type="range"
+          name="period"
+          label="Period:"
+          showAsterisk
+          value={range}
+          onChange={setRange}
+        />
+
         <Input
           label="Log identifier:"
           name="id"
@@ -44,19 +122,7 @@ function Filters() {
           name="status"
           isSearchable
           defaultValue={scopedParams.getParam("status") || ""}
-          options={[
-            { label: "200 - OK", value: "200" },
-            { label: "201 - Created", value: "201" },
-            { label: "204 - No Content", value: "204" },
-            { label: "400 - Bad Request", value: "400" },
-            { label: "401 - Unauthorized", value: "401" },
-            { label: "403 - Forbidden", value: "403" },
-            { label: "404 - Not Found", value: "404" },
-            { label: "500 - Internal Server Error", value: "500" },
-            { label: "502 - Bad Gateway", value: "502" },
-            { label: "503 - Service Unavailable", value: "503" },
-            { label: "504 - Gateway Timeout", value: "504" },
-          ]}
+          options={httpStatusOptions}
         />
 
         <Select
@@ -64,11 +130,11 @@ function Filters() {
           name="method"
           defaultValue={scopedParams.getParam("method") || ""}
           options={[
-            { label: "post", value: "post" },
             { label: "get", value: "get" },
+            { label: "post", value: "post" },
             { label: "put", value: "put" },
-            { label: "delete", value: "delete" },
             { label: "patch", value: "patch" },
+            { label: "delete", value: "delete" },
           ]}
         />
 
@@ -84,11 +150,63 @@ function Filters() {
         />
 
         <Select
+          label="Protocol:"
+          name="protocol"
+          defaultValue={scopedParams.getParam("protocol") || ""}
+          options={[
+            { label: "https", value: "https" },
+            { label: "http", value: "http" },
+          ]}
+        />
+
+        <Select
+          label="Domain:"
+          name="domainId"
+          isSearchable
+          defaultValue={selectedDomainId}
+          onChange={handleDomainChange}
+          options={filterOptions.domains.map((domain) => ({
+            label: domain.value,
+            value: domain.id,
+          }))}
+        />
+
+        <Select
+          label="Pathname:"
+          name="pathnameId"
+          isSearchable
+          disabled={!selectedDomainId}
+          placeholder={selectedDomainId ? undefined : "Select a domain first"}
+          defaultValue={scopedParams.getParam("pathnameId") || ""}
+          options={filterOptions.pathnames.map((pathname) => ({
+            label: pathname.value,
+            value: pathname.id,
+          }))}
+        />
+        {hasMorePathnames && (
+          <small className="hint">
+            Showing the first {filterOptions.pathnames.length} of{" "}
+            {filterOptions.totalPathnames} paths of this domain.
+          </small>
+        )}
+
+        <Input
+          label="Request body contains:"
+          name="requestBodyPreview"
+          defaultValue={scopedParams.getParam("requestBodyPreview") || ""}
+        />
+
+        <Input
+          label="Response body contains:"
+          name="responseBodyPreview"
+          defaultValue={scopedParams.getParam("responseBodyPreview") || ""}
+        />
+
+        <Select
           label="Items per page:"
           name="pageLimit"
           defaultValue={scopedParams.getParam("pageLimit") || "10"}
           options={[
-            { label: "1", value: "1" },
             { label: "10", value: "10" },
             { label: "20", value: "20" },
             { label: "50", value: "50" },
@@ -101,9 +219,11 @@ function Filters() {
           name="sort"
           defaultValue={scopedParams.getParam("sort") || "createdAt"}
           options={[
-            { label: "Value", value: "value" },
-            { label: "Protocol", value: "protocol" },
             { label: "Created at", value: "createdAt" },
+            { label: "Elapsed time", value: "elapsedTime" },
+            { label: "Status", value: "status" },
+            { label: "Method", value: "method" },
+            { label: "Level", value: "level" },
           ]}
         />
 
@@ -112,13 +232,13 @@ function Filters() {
           name="sortDirection"
           defaultValue={scopedParams.getParam("sortDirection") || "desc"}
           options={[
-            { label: "Ascendent", value: "asc" },
-            { label: "Descendent", value: "desc" },
+            { label: "Descending", value: "desc" },
+            { label: "Ascending", value: "asc" },
           ]}
         />
 
         <div className="buttonsGroup">
-          <Button onClick={closeDrawer}>Apply</Button>
+          <Button type="submit">Apply</Button>
           {location.search && (
             <Button
               variant="ghost"

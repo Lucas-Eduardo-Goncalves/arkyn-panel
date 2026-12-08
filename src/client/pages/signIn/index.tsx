@@ -1,4 +1,6 @@
-import { Button, FormProvider, Input } from "@arkyn/components";
+import { Button } from "@arkyn/components/button";
+import { FormProvider } from "@arkyn/components/formProvider";
+import { Input } from "@arkyn/components/input";
 import { Lock, Mail } from "lucide-react";
 import { Link, useFetcher } from "react-router";
 

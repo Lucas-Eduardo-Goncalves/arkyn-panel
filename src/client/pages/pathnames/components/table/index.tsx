@@ -1,4 +1,6 @@
-import { TableBody, TableContainer, TableHeader } from "@arkyn/components";
+import { TableBody } from "@arkyn/components/tableBody";
+import { TableContainer } from "@arkyn/components/tableContainer";
+import { TableHeader } from "@arkyn/components/tableHeader";
 import { useLoaderData } from "react-router";
 
 import type { PathnameLoader } from "~/client/types/pathnameLoader";

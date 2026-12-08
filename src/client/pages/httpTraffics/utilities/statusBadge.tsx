@@ -1,4 +1,4 @@
-import { Badge } from "@arkyn/components";
+import { Badge } from "@arkyn/components/badge";
 
 function statusBadge(status: number) {
   if (status >= 200 && status < 400) {

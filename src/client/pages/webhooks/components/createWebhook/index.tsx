@@ -1,13 +1,11 @@
-import {
-  Button,
-  FormProvider,
-  Input,
-  ModalContainer,
-  ModalFooter,
-  ModalHeader,
-  Select,
-  useModal,
-} from "@arkyn/components";
+import { Button } from "@arkyn/components/button";
+import { FormProvider } from "@arkyn/components/formProvider";
+import { Input } from "@arkyn/components/input";
+import { ModalContainer } from "@arkyn/components/modalContainer";
+import { ModalFooter } from "@arkyn/components/modalFooter";
+import { ModalHeader } from "@arkyn/components/modalHeader";
+import { Select } from "@arkyn/components/select";
+import { useModal } from "@arkyn/components/useModal";
 import { Form, useActionData, useNavigation } from "react-router";
 
 import { ModalContent } from "./styles";

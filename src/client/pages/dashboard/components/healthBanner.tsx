@@ -1,4 +1,4 @@
-import { Badge } from "@arkyn/components";
+import { Badge } from "@arkyn/components/badge";
 import { styled } from "@linaria/react";
 import { AlertTriangle, CheckCircle2, Clock, Moon, XOctagon } from "lucide-react";
 

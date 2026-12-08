@@ -1,4 +1,4 @@
-import { Badge } from "@arkyn/components";
+import { Badge } from "@arkyn/components/badge";
 
 const levelBadge = {
   info: <Badge scheme="info">info</Badge>,

@@ -1,4 +1,5 @@
-import { Divider, useAutomation } from "@arkyn/components";
+import { Divider } from "@arkyn/components/divider";
+import { useAutomation } from "@arkyn/components/useAutomation";
 import { useActionData, useLoaderData } from "react-router";
 
 import type { TrafficSourceLoader } from "~/client/types/trafficSourceLoader";

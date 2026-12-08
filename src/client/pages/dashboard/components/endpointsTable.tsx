@@ -1,10 +1,8 @@
-import {
-  Badge,
-  IconButton,
-  TableBody,
-  TableContainer,
-  TableHeader,
-} from "@arkyn/components";
+import { Badge } from "@arkyn/components/badge";
+import { IconButton } from "@arkyn/components/iconButton";
+import { TableBody } from "@arkyn/components/tableBody";
+import { TableContainer } from "@arkyn/components/tableContainer";
+import { TableHeader } from "@arkyn/components/tableHeader";
 import { ArrowRight } from "lucide-react";
 import { useNavigate, useParams } from "react-router";
 

@@ -1,5 +1,7 @@
-import { Button, Divider, Input } from "@arkyn/components";
-import { Github, Linkedin } from "lucide-react";
+import { Button } from "@arkyn/components/button";
+import { Divider } from "@arkyn/components/divider";
+import { Input } from "@arkyn/components/input";
+import { GithubIcon, LinkedinIcon } from "~/client/components/brandIcons";
 import { Link } from "react-router";
 
 import arkynFullLogo from "~/client/assets/arkynFullLogo.png";
@@ -77,10 +79,10 @@ function MainFooter() {
           <code>Copyright © 2025 Arkyn</code>
           <ul>
             <a href="https://github.com/Lucas-Eduardo-Goncalves/arkyn">
-              <Github />
+              <GithubIcon />
             </a>
             <a href="https://www.linkedin.com/in/lucas-eduardo-goncalves">
-              <Linkedin />
+              <LinkedinIcon />
             </a>
           </ul>
         </CodeSection>

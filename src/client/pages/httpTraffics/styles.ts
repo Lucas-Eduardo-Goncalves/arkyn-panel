@@ -11,6 +11,12 @@ const Container = styled.main`
   border: solid 1px var(--border);
   border-radius: 8px;
   background-color: var(--background-foreground);
+
+  .period {
+    font-size: 13px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
 `;
 
 export { Container };

@@ -1,4 +1,6 @@
-import { Badge, Button, Tooltip } from "@arkyn/components";
+import { Badge } from "@arkyn/components/badge";
+import { Button } from "@arkyn/components/button";
+import { Tooltip } from "@arkyn/components/tooltip";
 import { ArrowLeft, Clock, Eye, Server } from "lucide-react";
 import { useLoaderData, useNavigate } from "react-router";
 

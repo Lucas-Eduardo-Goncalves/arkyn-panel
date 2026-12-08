@@ -1,11 +1,9 @@
-import {
-  Badge,
-  IconButton,
-  TableBody,
-  TableContainer,
-  TableHeader,
-  useModal,
-} from "@arkyn/components";
+import { Badge } from "@arkyn/components/badge";
+import { IconButton } from "@arkyn/components/iconButton";
+import { TableBody } from "@arkyn/components/tableBody";
+import { TableContainer } from "@arkyn/components/tableContainer";
+import { TableHeader } from "@arkyn/components/tableHeader";
+import { useModal } from "@arkyn/components/useModal";
 import { Eye, LogOut, UserMinus } from "lucide-react";
 import { useLoaderData } from "react-router";
 

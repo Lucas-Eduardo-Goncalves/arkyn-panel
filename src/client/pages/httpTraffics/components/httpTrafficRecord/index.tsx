@@ -1,11 +1,9 @@
-import {
-  Divider,
-  DrawerContainer,
-  DrawerHeader,
-  TabButton,
-  TabContainer,
-  useScopedParams,
-} from "@arkyn/components";
+import { Divider } from "@arkyn/components/divider";
+import { DrawerContainer } from "@arkyn/components/drawerContainer";
+import { DrawerHeader } from "@arkyn/components/drawerHeader";
+import { TabButton } from "@arkyn/components/tabButton";
+import { TabContainer } from "@arkyn/components/tabContainer";
+import { useScopedParams } from "@arkyn/components/useScopedParams";
 import { useState } from "react";
 import { useLoaderData, useLocation, useNavigate } from "react-router";
 

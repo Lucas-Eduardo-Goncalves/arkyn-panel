@@ -1,8 +1,6 @@
-import {
-  DrawerProvider,
-  ModalProvider,
-  ToastProvider,
-} from "@arkyn/components";
+import { DrawerProvider } from "@arkyn/components/drawerProvider";
+import { ModalProvider } from "@arkyn/components/modalProvider";
+import { ToastProvider } from "@arkyn/components/toastProvider";
 import type { ReactNode } from "react";
 
 type RootProviderArgs = {

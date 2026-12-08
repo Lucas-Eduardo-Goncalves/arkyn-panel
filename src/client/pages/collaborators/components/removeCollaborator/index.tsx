@@ -1,11 +1,9 @@
-import {
-  Button,
-  FormProvider,
-  ModalContainer,
-  ModalFooter,
-  ModalHeader,
-  useModal,
-} from "@arkyn/components";
+import { Button } from "@arkyn/components/button";
+import { FormProvider } from "@arkyn/components/formProvider";
+import { ModalContainer } from "@arkyn/components/modalContainer";
+import { ModalFooter } from "@arkyn/components/modalFooter";
+import { ModalHeader } from "@arkyn/components/modalHeader";
+import { useModal } from "@arkyn/components/useModal";
 import { UserMinus } from "lucide-react";
 import { Form, useNavigation } from "react-router";
 

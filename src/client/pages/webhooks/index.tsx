@@ -1,4 +1,6 @@
-import { Button, useAutomation, useModal } from "@arkyn/components";
+import { Button } from "@arkyn/components/button";
+import { useAutomation } from "@arkyn/components/useAutomation";
+import { useModal } from "@arkyn/components/useModal";
 import { Plus } from "lucide-react";
 import { useActionData } from "react-router";
 

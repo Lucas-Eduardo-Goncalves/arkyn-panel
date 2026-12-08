@@ -1,20 +1,7 @@
 import { HttpTrafficSearchParams } from "~/app/search/httpTrafficSearchParams";
 import type { HttpTrafficDalDTO } from "~/domain/dal/httpTraffic";
 
-type InputProps = {
-  page?: number;
-  pageLimit?: number;
-  sort?: string;
-  sortDirection?: "asc" | "desc";
-  filter: {
-    id?: string;
-    method?: "get" | "post" | "put" | "delete" | "patch";
-    level?: "info" | "warning" | "fatal";
-    status?: number;
-    protocol?: "https" | "http";
-    trafficSourceId: string;
-  };
-};
+type InputProps = ConstructorParameters<typeof HttpTrafficSearchParams>[0];
 
 class ListHttpTrafficsUseCase {
   constructor(private HttpTrafficDal: HttpTrafficDalDTO) {}

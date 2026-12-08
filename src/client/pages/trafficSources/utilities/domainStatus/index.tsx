@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Container } from "./styles";
-import { Badge, ClientOnly, Tooltip } from "@arkyn/components";
+import { Badge } from "@arkyn/components/badge";
+import { ClientOnly } from "@arkyn/components/clientOnly";
+import { Tooltip } from "@arkyn/components/tooltip";
 
 type DomainStatusProps = {
   domain: string;

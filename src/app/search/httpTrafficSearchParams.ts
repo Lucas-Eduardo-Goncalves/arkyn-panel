@@ -6,6 +6,14 @@ type Filter = {
   level?: "info" | "warning" | "fatal";
   status?: number;
   protocol?: "https" | "http";
+  domainId?: string;
+  pathnameId?: string;
+  requestBodyPreview?: string;
+  responseBodyPreview?: string;
+  /** ISO instant, inclusive. */
+  startDate: string;
+  /** ISO instant, inclusive. */
+  endDate: string;
   trafficSourceId: string;
 };
 

@@ -1,9 +1,7 @@
-import {
-  Button,
-  FormProvider,
-  Input,
-  useScopedParams,
-} from "@arkyn/components";
+import { Button } from "@arkyn/components/button";
+import { FormProvider } from "@arkyn/components/formProvider";
+import { Input } from "@arkyn/components/input";
+import { useScopedParams } from "@arkyn/components/useScopedParams";
 import { Mail } from "lucide-react";
 import { Link, useActionData, useLocation, useNavigation } from "react-router";
 

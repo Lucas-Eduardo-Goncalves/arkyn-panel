@@ -1,9 +1,7 @@
-import {
-  Badge,
-  TableBody,
-  TableContainer,
-  TableHeader,
-} from "@arkyn/components";
+import { Badge } from "@arkyn/components/badge";
+import { TableBody } from "@arkyn/components/tableBody";
+import { TableContainer } from "@arkyn/components/tableContainer";
+import { TableHeader } from "@arkyn/components/tableHeader";
 
 import { BarList } from "~/client/components/charts/barList";
 import { chartColors } from "~/client/components/charts/chartUtils";

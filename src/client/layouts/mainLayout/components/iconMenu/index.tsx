@@ -1,4 +1,4 @@
-import { Popover } from "@arkyn/components";
+import { Popover } from "@arkyn/components/popover";
 import { LogOut } from "lucide-react";
 import { useFetcher } from "react-router";
 

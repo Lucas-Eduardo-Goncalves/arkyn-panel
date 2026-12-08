@@ -9,11 +9,19 @@ const DrawerContent = styled(Form)`
   width: 400px;
 
   height: 100%;
+  overflow-y: auto;
+
+  .hint {
+    margin-top: -4px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
 
   .buttonsGroup {
     display: flex;
     flex-direction: column;
     margin-top: auto;
+    padding-top: 12px;
     gap: 8px;
   }
 `;

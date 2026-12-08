@@ -1,4 +1,4 @@
-import { useDrawer } from "@arkyn/components";
+import { useDrawer } from "@arkyn/components/useDrawer";
 import { Container } from "./styles";
 
 function MenuButton() {

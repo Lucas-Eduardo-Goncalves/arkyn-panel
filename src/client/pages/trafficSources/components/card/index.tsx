@@ -1,10 +1,8 @@
-import {
-  Button,
-  Divider,
-  IconButton,
-  Tooltip,
-  useModal,
-} from "@arkyn/components";
+import { Button } from "@arkyn/components/button";
+import { Divider } from "@arkyn/components/divider";
+import { IconButton } from "@arkyn/components/iconButton";
+import { Tooltip } from "@arkyn/components/tooltip";
+import { useModal } from "@arkyn/components/useModal";
 import { AlertCircle, Clock, Database, PenLine, Trash2 } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 

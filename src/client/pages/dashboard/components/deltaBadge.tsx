@@ -1,4 +1,4 @@
-import { Badge } from "@arkyn/components";
+import { Badge } from "@arkyn/components/badge";
 import { Minus, TrendingDown, TrendingUp } from "lucide-react";
 
 type DeltaBadgeProps = {

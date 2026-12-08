@@ -1,4 +1,4 @@
-import { Badge } from "@arkyn/components";
+import { Badge } from "@arkyn/components/badge";
 import { styled } from "@linaria/react";
 
 import { BarList } from "~/client/components/charts/barList";

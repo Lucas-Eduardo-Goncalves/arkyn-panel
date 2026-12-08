@@ -1,19 +1,22 @@
 import type { HttpTrafficSearchParams } from "~/app/search/httpTrafficSearchParams";
 import { SearchResult } from "~/app/shared/searchResult";
 import type { HttpTrafficDalDTO } from "~/domain/dal/httpTraffic";
-import type { HttpTraffic } from "~/domain/view/httpTraffic";
+import type { HttpTrafficRecord } from "~/domain/view/httpTrafficRecord";
 import { HttpAdapter } from "../adapters/httpAdapter";
 import { SchemaValidatorAdapter } from "../adapters/schemaValidatorAdapter";
 import { storeMicroservice } from "../http/store";
-import { HttpTrafficMapper } from "../mappers/httpTraffic";
-import { externalHttpTrafficsSchema } from "../schemas/external/httpTraffic";
+import { HttpTrafficRecordMapper } from "../mappers/httpTrafficRecord";
+import { externalHttpTrafficRecordsSchema } from "../schemas/external/httpTrafficRecord";
 
 class HttpTrafficDal implements HttpTrafficDalDTO {
+  // The records listing is the one that accepts every filter (period,
+  // domain, pathname, protocol, body content...) and already brings the
+  // domain and pathname of each log.
   async listHttpTraffics(
     searchParams: HttpTrafficSearchParams,
     token: string
-  ): Promise<SearchResult<HttpTraffic>> {
-    let url = "/http-traffics";
+  ): Promise<SearchResult<HttpTrafficRecord>> {
+    let url = "/http-traffic-records";
     url += `/${searchParams.filter?.trafficSourceId}`;
     url += searchParams.toExternal(["trafficSourceId"]);
 
@@ -21,13 +24,13 @@ class HttpTrafficDal implements HttpTrafficDalDTO {
     if (!apiResponse.success) throw HttpAdapter.badRequest(apiResponse.message);
 
     const schemaValidator = new SchemaValidatorAdapter(
-      externalHttpTrafficsSchema
+      externalHttpTrafficRecordsSchema
     );
 
     const data = schemaValidator.validate(apiResponse.response);
 
     return new SearchResult({
-      data: data.data.map(HttpTrafficMapper.toEntity),
+      data: data.data.map(HttpTrafficRecordMapper.toEntity),
       meta: {
         page: data.meta.page,
         pageLimit: data.meta.pageLimit,

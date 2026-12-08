@@ -1,4 +1,7 @@
-import { Button, IconButton, Tooltip, useModal } from "@arkyn/components";
+import { Button } from "@arkyn/components/button";
+import { IconButton } from "@arkyn/components/iconButton";
+import { Tooltip } from "@arkyn/components/tooltip";
+import { useModal } from "@arkyn/components/useModal";
 import { Check, Copy, Plus } from "lucide-react";
 import { Container } from "./styles";
 import { useLayout } from "~/client/hooks/useLayout";

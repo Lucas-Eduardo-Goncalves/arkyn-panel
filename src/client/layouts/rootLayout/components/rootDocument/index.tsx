@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { RootDocumentContainer } from "./styles";
 
-import "@arkyn/components/dist/style.css";
+import "@arkyn/components/styles";
 import "~/client/themes/reset.css";
 
 type RootDocument = {

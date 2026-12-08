@@ -1,10 +1,8 @@
-import {
-  IconButton,
-  TableBody,
-  TableContainer,
-  TableHeader,
-  useScopedParams,
-} from "@arkyn/components";
+import { IconButton } from "@arkyn/components/iconButton";
+import { TableBody } from "@arkyn/components/tableBody";
+import { TableContainer } from "@arkyn/components/tableContainer";
+import { TableHeader } from "@arkyn/components/tableHeader";
+import { useScopedParams } from "@arkyn/components/useScopedParams";
 import { useLoaderData, useLocation, useNavigate } from "react-router";
 
 import { ArrowRight } from "lucide-react";
@@ -31,6 +29,7 @@ function Table() {
       <TableContainer>
         <TableHeader>
           <th>Method</th>
+          <th>Endpoint</th>
           <th>Status</th>
           <th>Level</th>
           <th>Elapsed time</th>
@@ -42,6 +41,13 @@ function Table() {
           {httpTraffics.data.map((httpTraffic) => (
             <tr key={httpTraffic.id}>
               <td>{methodBadge[httpTraffic.method]}</td>
+              <td
+                className="endpoint"
+                title={`${httpTraffic.domain}${httpTraffic.pathname}`}
+              >
+                <span>{httpTraffic.domain}</span>
+                {httpTraffic.pathname}
+              </td>
               <td>{statusBadge(httpTraffic.status)}</td>
               <td>{levelBadge[httpTraffic.level]}</td>
               <td>{convertMsToTime(httpTraffic.elapsedTime)}</td>

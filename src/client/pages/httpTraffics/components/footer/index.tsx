@@ -1,4 +1,5 @@
-import { Pagination, useScopedParams } from "@arkyn/components";
+import { Pagination } from "@arkyn/components/pagination";
+import { useScopedParams } from "@arkyn/components/useScopedParams";
 import { useLoaderData, useLocation, useNavigate } from "react-router";
 
 import type { HttpTrafficLoader } from "~/client/types/httpTrafficLoader";

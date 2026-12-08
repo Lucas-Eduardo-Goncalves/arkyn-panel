@@ -1,4 +1,4 @@
-import { Button } from "@arkyn/components";
+import { Button } from "@arkyn/components/button";
 import { Check, Mail, X } from "lucide-react";
 import { Form, useLoaderData, useNavigation } from "react-router";
 

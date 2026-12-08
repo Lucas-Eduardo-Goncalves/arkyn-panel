@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { externalMetaSchema } from "./meta";
 
 type ExternalHttpTrafficRecord = z.infer<
   typeof externalHttpTrafficRecordSchema
@@ -35,4 +36,13 @@ const externalHttpTrafficRecordSchema = z.strictObject({
   createdAt: z.string(),
 });
 
-export { externalHttpTrafficRecordSchema, type ExternalHttpTrafficRecord };
+const externalHttpTrafficRecordsSchema = z.object({
+  data: externalHttpTrafficRecordSchema.array(),
+  meta: externalMetaSchema,
+});
+
+export {
+  externalHttpTrafficRecordSchema,
+  externalHttpTrafficRecordsSchema,
+  type ExternalHttpTrafficRecord,
+};

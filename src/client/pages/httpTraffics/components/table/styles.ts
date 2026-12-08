@@ -14,6 +14,19 @@ const Container = styled.div`
     padding: 4px 6px;
     border-radius: 4px;
   }
+
+  td.endpoint {
+    max-width: 420px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: "Fira Code", monospace;
+    font-size: 13px;
+
+    span {
+      color: var(--text-muted);
+    }
+  }
 `;
 
 export { Container };

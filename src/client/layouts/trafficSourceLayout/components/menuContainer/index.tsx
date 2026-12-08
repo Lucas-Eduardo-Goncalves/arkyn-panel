@@ -1,4 +1,6 @@
-import { DrawerContainer, DrawerHeader, useDrawer } from "@arkyn/components";
+import { DrawerContainer } from "@arkyn/components/drawerContainer";
+import { DrawerHeader } from "@arkyn/components/drawerHeader";
+import { useDrawer } from "@arkyn/components/useDrawer";
 import { Container, Content } from "./styles";
 
 type MenuContainerProps = {

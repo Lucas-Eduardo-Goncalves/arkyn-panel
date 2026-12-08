@@ -1,4 +1,4 @@
-import { Badge } from "@arkyn/components";
+import { Badge } from "@arkyn/components/badge";
 import { AlertOctagon, Gauge, Network, Percent, Smile, Timer } from "lucide-react";
 
 import type { DashboardData } from "~/client/types/dashboardLoader";
