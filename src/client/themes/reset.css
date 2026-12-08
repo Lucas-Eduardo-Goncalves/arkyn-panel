@@ -1,16 +1,26 @@
+/*
+ * @arkyn/components ships its CSS inside `@layer arkyn`, and unlayered rules
+ * always win over layered ones. The reset therefore lives in its own layer,
+ * declared before arkyn, so the components' own spacing is not wiped out.
+ * This file must be imported before "@arkyn/components/styles".
+ */
+@layer reset, arkyn;
+
 @import url("./lightBlue.css");
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@layer reset {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-*,
-input,
-textarea,
-button {
-  line-height: 100%;
-  font-family: "Open Sans", sans-serif;
-  font-optical-sizing: auto;
+  *,
+  input,
+  textarea,
+  button {
+    line-height: 100%;
+    font-family: "Open Sans", sans-serif;
+    font-optical-sizing: auto;
+  }
 }
