@@ -10,4 +10,10 @@ const DrawerContent = styled.div`
   gap: 32px;
 `;
 
-export { DrawerContent };
+const DrawerActions = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: -16px;
+`;
+
+export { DrawerActions, DrawerContent };

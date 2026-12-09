@@ -1,5 +1,7 @@
-import { Copy } from "lucide-react";
+import { Copy, CopyCheck } from "lucide-react";
 import { Highlight } from "prism-react-renderer";
+
+import { useCopyToClipboard } from "~/client/hooks/useCopyToClipboard";
 
 import {
   BlockContainer,
@@ -17,13 +19,14 @@ type CodeProps = {
 
 function CodeBlock({ children, className, showHeader = true }: CodeProps) {
   const language = className?.replace(/language-/, "");
+  const { isCopied, copy } = useCopyToClipboard();
 
   if (!language) {
     return <InlineBlockContainer>{children.trim()}</InlineBlockContainer>;
   }
 
   function handleCopyToClipboard() {
-    navigator.clipboard.writeText(children.trim());
+    copy(children.trim());
   }
 
   return (
@@ -31,8 +34,12 @@ function CodeBlock({ children, className, showHeader = true }: CodeProps) {
       {showHeader && (
         <BlockHeader>
           <p>{language}</p>
-          <button onClick={handleCopyToClipboard}>
-            <Copy />
+          <button
+            type="button"
+            onClick={handleCopyToClipboard}
+            aria-label={isCopied ? "Copied" : "Copy"}
+          >
+            {isCopied ? <CopyCheck /> : <Copy />}
           </button>
         </BlockHeader>
       )}
